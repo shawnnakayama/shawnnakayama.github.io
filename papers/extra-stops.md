@@ -8,13 +8,15 @@ math: true
 
 December 30, 2026. This is the full technical paper. There is also a [short version]({{ '/extra-stops/' | relative_url }}).
 
+*Independent working paper. Not peer reviewed.*
+
 ## Abstract
 
-Two-stop trips earned U.S. airlines 30% to 37% less fare per seat used than one-stop trips on the same airline and city pair, in every month from July 2025 to September 2026. The evidence is 194 million sampled domestic tickets, matched to monthly data on seats and passengers.
+Two-stop trips earned U.S. airlines less than one-stop trips on the same airline and city pair in every month from July 2025 to September 2026. The gap was 30% to 37% per seat used, but only 4% to 13% per seat-mile, because two-stops use shorter flights. The evidence is 194 million sampled domestic tickets, matched to monthly data on seats and passengers.
 
 Total fares differed little. The monthly two-stop gap ranged from −\$19.32 to +\$19.04 on typical one-stop fares of \$332 to \$382. It was clearly negative only in May, June and July, and it turns positive in all 15 months when every route counts equally.
 
-Two explanations were tested. If airlines used two-stops to fill empty seats, they should be most common and cheapest in the emptiest months. They were not. If two-stops absorbed overflow from full flights, three predictions should hold in fuller months. One did, and it depends heavily on peak summer.
+Two explanations were tested. If airlines used two-stops to fill empty seats, they should be most common and cheapest in the emptiest months. They were not. If two-stops absorbed overflow, they should rise when a route’s one-stop flights are fuller than usual. They do: 10 points fuller goes with 0.30 more two-stops per 100 connecting trips (95% interval 0.20 to 0.39), on an average of 1.72. The effect is small and differs by airline. The main results hold under stricter, more conventional cutoffs.
 
 ## 1. Questions
 
@@ -35,6 +37,8 @@ Two explanations were tested. If airlines used two-stops to fill empty seats, th
 **Itinerary choice.** [Coldren and Koppelman (2005)](https://ideas.repec.org/a/eee/transa/v39y2005i4p345-365.html) treat double connections as a distinct level of service when modeling itinerary shares.
 
 **Inference with shared exposure.** [Adão, Kolesár and Morales (2019)](https://arxiv.org/pdf/1806.07928v5.pdf) show that standard errors can be far too small when many observations are exposed to the same underlying shocks. City pairs that share flights raise the same problem (section 4.3).
+
+**Turned-away demand.** Airlines call passengers lost to full flights spill, and model it as a curve that rises with average load factor, not as a cutoff ([Belobaba, 2006](https://mitocw.ups.edu.ec/courses/aeronautics-and-astronautics/16-75j-airline-management-spring-2006/lecture-notes/lect4b.pdf)). [Swan](https://wctrs-society.com/wp-content/uploads/abstracts/antwerp/V133.pdf) cautions that inferring demand from observed loads is inaccurate.
 
 This review is brief and does not establish that the comparison here is new.
 
@@ -107,17 +111,41 @@ Both approaches were tested on 400 sets of randomly generated load factors with 
 
 The change was made before the real load factor results were seen.
 
-### 4.4 Fare per seat
+This follows the logic of Adão, Kolesár and Morales (2019) but is not their estimator. It was validated by the simulation above.
+
+### 4.4 Fare per seat and per seat-mile
 
 With F as the typical one-stop fare, the drop in fare per seat used is:
 
 $$1 - \frac{(F + \widehat{\beta})/3}{F/2}$$
 
-If both trips cost the same, this equals one third by arithmetic. The empirical content is that fares stay close enough to equal for the drop to remain between 30% and 37%.
+If both trips cost the same, this equals one third by arithmetic, so it says little beyond the fact that fares are close. It also values a seat on a short flight the same as one on a long flight.
+
+Fare per seat-mile corrects for distance. With M as the weighted average miles flown on each trip type, the drop is:
+
+$$1 - \frac{(F + \widehat{\beta})/M_{2}}{F/M_{1}}$$
+
+Intervals use the delta method, clustered by city pair. A bootstrap over city pairs gave the same half-width for May 2026 (1.2 points). Neither measure is ideal. Per seat understates the difference between short and long flights, and per seat-mile overstates it, because short flights usually cost more per mile to operate.
 
 ### 4.5 Order of decisions
 
 The sample, main estimate and checks were written into the code before fares were opened. This was not a formal preregistration. Sections 5 and 6 label results that came from exploring the data.
+
+Fare per seat-mile was added after the main results were known, in response to an outside critique that the per-seat figure was mostly arithmetic.
+
+The route-level overflow test (section 6.3) and the rerun with standard cutoffs (section 5.6) were also added later. The rules for the route-level test were fixed before it was run.
+
+### 4.6 Route-level overflow test
+
+Each airline, city pair and direction is followed over 15 months. The outcome is two-stops per 100 connecting trips. Fullness is the average load factor of the route’s usual one-stop flights, with the mix of flights held fixed so that it changes only when planes get fuller.
+
+The model removes each route’s own average and everything common to an airline in a given month. That takes out national seasons and Southwest’s growth:
+
+$$y_{it} = \beta\text{ }x_{it} + \alpha_{i} + \gamma_{a(i)t} + \varepsilon_{it},\qquad x_{it} = \sum_{r}s_{ir}L_{rt}$$
+
+Here s is flight r’s fixed share of route i’s usual one-stop mix, and L is its load factor in month t. Observations are weighted by connecting trips. Standard errors treat flights as the independent units, combining both directions and all months.
+
+Routes need one-stop sales in at least 12 months and at least one two-stop sale. The 58,571 that qualify hold 82% of one-stops and 63% of two-stops. Months with no two-stops are kept. Months where flights making up less than 80% of a route’s usual mix have load factors are left out, and 58,447 routes remain. In 300 runs that gave each flight another flight’s ups and downs, the test raised false alarms 5.3% of the time.
 
 ## 5. Results
 
@@ -207,6 +235,55 @@ Some airlines sold all three trip types on the same route, about 650 airline and
 | One-stop | \$289        | \$144              | 58%                        |
 | Two-stop | \$289        | \$96               | 33%                        |
 
+These figures are per seat only. The per-mile version was not calculated for nonstops.
+
+### 5.5 Counting distance shrinks the penalty but does not remove it
+
+Per seat-mile, two-stops earned 4.3% to 13.1% less than one-stops, 8.3% on average. The interval excludes zero in all 15 months. Two-stops flew about 10% more miles, spread over three flights averaging about 915 miles. One-stop flights averaged about 1,250.
+
+Unlike the fare gap, this result does not depend on weighting. With every group counted equally, the penalty is 4.5% to 10.8%, and its interval also excludes zero in every month. It is smallest in winter, when two-stops cost relatively more, and largest in June and July.
+
+| Month    | Miles, one-stop | Miles, two-stop | Fare per mile, one-stop | Fare per mile, two-stop | Drop per seat | Drop per seat-mile (95%) | Drop per seat-mile, equal weights (95%) |
+|----------|-----------------|-----------------|-------------------------|-------------------------|---------------|--------------------------|-----------------------------------------|
+| Jul 2025 | 2,626           | 2,865           | 13.7¢                   | 11.9¢                   | 37%           | 13.0% ± 1.2              | 10.8% ± 1.2                             |
+| Aug 2025 | 2,566           | 2,813           | 13.2¢                   | 12.1¢                   | 33%           | 8.7% ± 1.3               | 8.0% ± 1.3                              |
+| Sep 2025 | 2,505           | 2,773           | 13.3¢                   | 12.3¢                   | 32%           | 7.5% ± 1.6               | 8.1% ± 1.6                              |
+| Oct 2025 | 2,496           | 2,748           | 13.7¢                   | 12.9¢                   | 31%           | 5.8% ± 1.5               | 6.2% ± 1.6                              |
+| Nov 2025 | 2,432           | 2,683           | 14.0¢                   | 13.3¢                   | 30%           | 5.4% ± 1.6               | 5.6% ± 1.6                              |
+| Dec 2025 | 2,448           | 2,686           | 14.3¢                   | 13.2¢                   | 32%           | 7.4% ± 1.3               | 6.8% ± 1.4                              |
+| Jan 2026 | 2,474           | 2,723           | 14.5¢                   | 13.8¢                   | 30%           | 4.3% ± 1.5               | 4.5% ± 1.6                              |
+| Feb 2026 | 2,382           | 2,633           | 14.5¢                   | 13.7¢                   | 30%           | 5.2% ± 1.6               | 5.0% ± 1.8                              |
+| Mar 2026 | 2,428           | 2,691           | 15.1¢                   | 14.0¢                   | 31%           | 6.9% ± 1.3               | 5.9% ± 1.5                              |
+| Apr 2026 | 2,467           | 2,706           | 14.5¢                   | 13.1¢                   | 34%           | 9.1% ± 1.5               | 7.2% ± 1.5                              |
+| May 2026 | 2,503           | 2,750           | 14.3¢                   | 12.8¢                   | 35%           | 10.6% ± 1.2              | 8.2% ± 1.3                              |
+| Jun 2026 | 2,605           | 2,846           | 14.7¢                   | 12.8¢                   | 37%           | 13.1% ± 1.0              | 10.5% ± 1.2                             |
+| Jul 2026 | 2,510           | 2,762           | 14.9¢                   | 13.1¢                   | 35%           | 11.8% ± 1.0              | 9.3% ± 1.3                              |
+| Aug 2026 | 2,564           | 2,812           | 14.1¢                   | 12.7¢                   | 34%           | 9.6% ± 1.2               | 7.4% ± 1.2                              |
+| Sep 2026 | 2,470           | 2,728           | 14.7¢                   | 13.8¢                   | 31%           | 6.3% ± 1.3               | 5.4% ± 1.4                              |
+
+Mileage averages include award trips, which the fares exclude. Section 5.6 leaves those trips out of the mileage too, so its ranges differ by about 0.1 points. In July 2026, 95 groups are left out because some flights had no mileage.
+
+### 5.6 Standard cutoffs give the same answers
+
+Several cutoffs in section 3 were set by judgment. The analysis was rerun with more common ones:
+
+- **Layovers up to 4 hours,** the [usual limit for a U.S. domestic connection](https://www.nerdwallet.com/blog/travel/what-are-layover-stopover-and-open-jaw-flights)
+
+- **Total fares of at least \$20,** [the usual award cutoff](https://mpra.ub.uni-muenchen.de/119214) in studies of the older ticket survey
+
+- **Total fares of at most \$1 per mile,** a [credibility limit used in some studies](https://arxiv.org/pdf/2502.20418)
+
+| Rules           | One-stops cut | Two-stops cut | Average gap | Months clearly below zero | Months clearly above zero | Drop per seat-mile   |
+|-----------------|---------------|---------------|-------------|---------------------------|---------------------------|----------------------|
+| Original        | 0%            | 0%            | +\$2.81     | 4                         | 8                         | 8.3% (4.4% to 13.2%) |
+| 4-hour layovers | 2.0%          | 6.8%          | +\$5.43     | 3                         | 8                         | 7.7% (3.5% to 12.7%) |
+| Fare limits     | 1.1%          | 0.3%          | +\$2.60     | 4                         | 7                         | 8.4% (4.6% to 13.3%) |
+| All together    | 3.0%          | 7.1%          | +\$5.10     | 3                         | 8                         | 7.7% (3.5% to 12.7%) |
+
+The drop per seat-mile stays clear in all 15 months under every version. Equal weights still give a positive fare gap in every month. The load factor gaps move by less than 0.1 points.
+
+One claim weakens. With all standard rules, May 2026 moves from −\$6.49 to −\$3.41, and its interval includes zero. June and July discounts remain clear. Shorter layovers also raise the average two-stop gap by about \$3.
+
 ## 6. Two explanations, tested
 
 ### 6.1 Empty seats
@@ -215,7 +292,7 @@ The starting hypothesis was that airlines sell two-stops when flights have spare
 
 The data point the other way on price. January 2026 had the lowest share of seats filled (74.2%) and the largest positive gap (+\$19.04). How common two-stops were had no clear relationship with fullness.
 
-### 6.2 Overflow
+### 6.2 Overflow, by month
 
 February, May and July 2026 suggested the reverse: two-stops might absorb passengers when one-stops fill up. Because those months produced the idea, they were excluded from its test. Three predictions were fixed before the other 12 months were compared, using rank correlation with the monthly share of seats filled.
 
@@ -231,9 +308,40 @@ February, May and July 2026 suggested the reverse: two-stops might absorb passen
 
 The third result depends on peak summer. Without July 2025 and June 2026, the correlation falls to −0.39 (p = 0.26). Neighboring months are also alike, so these p-values are somewhat too small.
 
-One exploratory result does fit overflow. Within months, two-stops can be compared across routes with fuller and emptier one-stops, holding airline and distance fixed. That link was negative in quiet months and positive in busy ones (rank correlation with seats filled +0.62 across the 12 new months, p = 0.04). It was not among the planned tests, so it needs fresh data.
+Twelve national averages are also a blunt test. They could easily miss a small effect, which motivated the next one.
 
-### 6.3 Season or trend?
+### 6.3 Overflow, by route
+
+Compared with itself, a route sells more two-stops when its usual one-stop flights are fuller. The table shows the change in two-stops per 100 connecting trips for flights 10 points fuller.
+
+| Version                                    | Change | 95% interval   |
+|--------------------------------------------|--------|----------------|
+| Main result, weighted by trips             | +0.30  | +0.20 to +0.39 |
+| Every route counted equally                | +0.20  | −0.02 to +0.42 |
+| Without Southwest                          | +0.35  | +0.23 to +0.46 |
+| July–September, 2026 against 2025          | +0.56  | +0.42 to +0.71 |
+| 4-hour layovers                            | +0.29  | +0.20 to +0.37 |
+| 4-hour layovers, every route equally       | +0.24  | +0.03 to +0.46 |
+| Without the most influential flight pair\* | +0.27  | +0.19 to +0.35 |
+| Without the 50 most influential\*          | +0.27  | +0.23 to +0.31 |
+| Without the three months that suggested the idea\* | +0.28  | +0.18 to +0.38 |
+| The same, every route equally\* | +0.21  | −0.02 to +0.45 |
+
+\*Added after the main result was seen.
+
+**Months that suggested the idea.** The main result uses all 15 months, including February, May and July 2026, which first suggested overflow. Leaving them out barely changes the estimate, so the result does not depend on them.
+
+**Size.** The average is 1.72 per 100, so 10 points means about 17% more two-stops. But a route’s fullness typically moves about 2.7 points, worth 0.08 per 100. Overflow can shift two-stop sales without explaining most of them.
+
+**Turned-away demand.** Replacing load factor with estimated spill gives the same sign at all three settings tried: +0.63 per 10 points of demand turned away in the main setting, with an interval of +0.50 to +0.76.
+
+**A weak point.** One flight pair, Alaska’s Fairbanks–Seattle, supplied 28% of the main result’s uncertainty, though the method assumes no flight dominates. The estimate barely changes when the most influential pairs are removed.
+
+**Airlines differ.** Estimated separately, also after the main result was seen, the effect is clearest for United (+0.66), smaller for American (+0.27) and Southwest (+0.18), and absent for Delta (+0.01). Alaska’s is large but very uncertain (+0.91).
+
+The equal-weight version narrowly includes zero under the original rules, so this is good evidence rather than proof. Demand surges could also raise both fullness and two-stop sales. October 2026 has been held back as a further test.
+
+### 6.4 Season or trend?
 
 July, August and September appear in both years with similar gaps: −\$18 and −\$11, \$0 and −\$3, +\$8 and +\$13. That favors a seasonal pattern over a one-time trend, though three repeated months are thin evidence.
 
@@ -247,7 +355,9 @@ The answer depends on what the passenger would otherwise have done. Let c be the
 
 $$2\text{ }v_{1} > 3\text{ }v_{2} + c$$
 
-A seat on the one-stop’s flights must be worth more than 1.5 times a seat on the two-stop’s flights. Average load factor gaps of one to three points make that unlikely on a typical day. It is plausible when the one-stop is nearly sold out.
+How demanding this is depends on how a seat is valued. If every seat counts the same, seats on the one-stop’s flights must be worth more than 1.5 times as much. If value grows with distance, the two-stop uses only about 10% more seat-miles, so they need to be worth only about 1.1 times as much per mile, plus enough to cover c.
+
+The first condition looks unlikely on an average day, given load factor gaps of one to three points. The second is plausible more often, especially when the one-stop is close to sold out.
 
 **The passenger would have been lost.** The two-stop pays when its fare covers c plus three seats. At the fares observed, that means an average seat value below about \$85 to \$125, for c between \$0 and \$80. That range for c is an assumption, not an estimate.
 
@@ -271,12 +381,13 @@ The data cannot show which case is more common.
 
 ## 9. Conclusion
 
-Selling a third flight brings in roughly the same fare as selling two, so fare per seat falls by about a third. That result holds in every month. Neither empty seats nor overflow, as tested here, explains when two-stops are sold. The most defensible reading is conditional: a two-stop is hard to justify against an available one-stop and easy to justify against a lost customer.
+Selling a third flight brings in roughly the same fare as selling two. Two-stops therefore earn less in every month studied: about a third less per seat, but only about 8% less per seat-mile. The per-mile figure is the fairer summary of the cost to the airline.
+
+Empty seats do not explain when two-stops are sold. Overflow does, to a small degree and not at every airline. The most defensible reading is conditional. A two-stop earns somewhat less than an available one-stop, is more likely to sell when one-stops are full, and is easy to justify against a lost customer.
 
 ## Reproducibility
 
 The analysis is in Python, using PyArrow and NumPy. Both data sources are public. download_months.py lists the exact BTS releases used, and the README gives the steps. Key estimates were checked against separately written calculations and against made-up data with known answers.
-
 
 ## References
 
@@ -295,3 +406,13 @@ The analysis is in Python, using PyArrow and NumPy. Both data sources are public
 - Ennen, D., Allroggen, F., & Malina, R. (2019). *Non-stop versus connecting air services: Airfares, costs, and consumers’ willingness to pay*. MIT ICAT Report 2019-03. [Link](https://dspace.mit.edu/bitstream/handle/1721.1/121459/ICAT-2019-3_Florian.pdf)
 
 - Talluri, K., & van Ryzin, G. (1998). An analysis of bid-price controls for network revenue management. *Management Science*, 44(11), 1577–1593. [Link](https://business.columbia.edu/sites/default/files-efs/pubfiles/3933/network_revenue_management.pdf)
+
+Added for sections 4.6, 5.6 and 6.3:
+
+- Belobaba, P. P. (2006). *Airline demand analysis and spill modeling*. MIT course 16.75J lecture notes. [Link](https://mitocw.ups.edu.ec/courses/aeronautics-and-astronautics/16-75j-airline-management-spring-2006/lecture-notes/lect4b.pdf)
+
+- Luttmann, A., & Ladd, D. (2023). *Loyalty rewards and redemption behavior: Stylized facts for the U.S. airline industry*. MPRA Paper 119214. [Link](https://mpra.ub.uni-muenchen.de/119214)
+
+- Lawford, S. (2025). *Network effects and incumbent response to entry threats: Empirical evidence from the airline industry*. arXiv 2502.20418. [Link](https://arxiv.org/pdf/2502.20418)
+
+- Swan, W. M. *Spill modeling for airlines*. World Conference on Transport Research. [Link](https://wctrs-society.com/wp-content/uploads/abstracts/antwerp/V133.pdf)

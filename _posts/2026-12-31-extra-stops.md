@@ -3,6 +3,7 @@ title: Why do airlines sell you extra stops?
 description: A trip with two stops uses three seats and costs about the same as a trip with one. I went through 194 million tickets to find out why airlines bother.
 figure: legs.html
 ---
+Happy New Year's Eve! On this last day of 2026, I found it a fitting time for this blog's first post.
 
 If you fly with two stops, you use three seats. If you fly with one, you use two. You'd expect the airline to charge for the difference, or at least to have a good reason not to.
 
@@ -12,7 +13,9 @@ It mostly doesn't charge for it. On the same airline, between the same two citie
 
 The ticket price barely moves between one stop and two, but it now has to cover a third seat. So each seat earns about a third less.
 
-That part is arithmetic. The question is why an airline would accept it.
+That's mostly arithmetic, and it's a bit unfair. Two-stops use shorter flights, and a seat on a short flight usually isn't worth as much as a seat on a long one. Counted by distance, two-stops earned about 8% less for each mile a seat was used. That's a much smaller penalty, but it showed up in all 15 months.
+
+So why would an airline accept it?
 
 ## The data
 
@@ -34,7 +37,7 @@ Two-stops did use slightly emptier flights, by one to three percentage points. M
 
 Then I tried the opposite. Maybe two-stops are where passengers go when the one-stops fill up.
 
-Three months had given me this idea, so I left them out and tested it on the other twelve. I expected two-stops to be more common in fuller months, with or without Southwest, and cheaper compared with one-stops.
+First I compared whole months. Three of them had given me this idea, so I left them out and tested it on the other twelve. I expected two-stops to be more common in fuller months, with or without Southwest, and cheaper compared with one-stops.
 
 They weren't more common. They were cheaper, but that depends heavily on two peak summer months.
 
@@ -42,22 +45,20 @@ They weren't more common. They were cheaper, but that depends heavily on two pea
 
 Take out July 2025 and June 2026, at the bottom right, and the pattern is too weak to rely on.
 
+But 12 national averages are a blunt tool, and they could easily miss something small. So I compared each route with itself. Does it sell more two-stops when its usual one-stop flights are fuller than normal?
+
+It does, a little. When those flights were 10 percentage points fuller, two-stops went from about 1.7 to about 2.0 of every 100 connecting trips. Most routes don't swing nearly that much, so overflow is only a small part of the story. It also depends on the airline: the effect was clearest at United, and I found none at Delta.
+
+The result barely changed when I left out the three months that gave me the idea. Still, I'd call it good evidence, not proof. A busy travel week could fill planes and sell more two-stops at the same time.
+
 ## So why sell them?
 
-Neither guess explains it. What I'm left with is that it depends on what you would have done otherwise.
+Empty seats don't explain it. Overflow explains a little. Beyond that, it depends on what you would have done otherwise.
 
-**You would have bought the same airline's one-stop.** Then the two-stop is usually a bad trade for the airline. It gives up three seats for the price of two. That only makes sense if the seats on the one-stop are worth over 1.5 times as much, which is plausible when it's nearly sold out.
+**You would have bought the same airline's one-stop.** Then the airline usually earns a bit less from the two-stop. It can still come out ahead if the seats on the one-stop are worth enough more to someone else, which is most likely when that trip is nearly sold out.
 
 **You would have flown with someone else, or stayed home.** Then the two-stop is easy to justify. By my rough estimate, it pays off when the seats would otherwise have earned less than about $85 to $125 each.
 
-I can't tell which case is more common. The data shows what people bought, not what they were offered, so I can't see when a one-stop had already sold out.
-
-## What to be careful about
-
-- The match is by month, so it can't see how full a particular flight was on a particular day.
-- Prices are compared only where people bought both kinds of ticket.
-- The size and direction of the price gap depend on how you average. If every route counts equally, two-stops cost more in all 15 months.
-- People who buy two-stops may differ in ways the data doesn't record.
 
 The [full paper]({{ '/papers/extra-stops/' | relative_url }}) has the method, every monthly number and the checks.
 
