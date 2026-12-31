@@ -1,0 +1,15 @@
+title: Kakeru
+author: Shawn Nakayama
+description: Questions I got curious about, and what the data said.
+permalink: /:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

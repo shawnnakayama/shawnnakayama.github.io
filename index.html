@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<p class="intro">{{ site.description }}</p>
+{% for post in site.posts %}
+<section class="entry">
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+  <p>{{ post.description }}</p>
+  {% if forloop.first and post.figure %}{% include {{ post.figure }} %}{% endif %}
+  <p class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+</section>
+{% endfor %}

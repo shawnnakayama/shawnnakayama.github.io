@@ -1,0 +1,49 @@
+/* Colors borrowed from aeronautical charts: magenta, blue, pale water */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+:root{--ink:#17263c;--soft:#526073;--magenta:#a3155a;--blue:#1f62ab;--water:#e3eef6;--line:#c3d3e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.65 Literata,Georgia,serif}
+header.site,main,footer{max-width:46rem;margin-inline:auto;padding-inline:1.25rem}
+header.site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1.5rem;padding-top:2rem}
+.name{font:800 1.75rem/1 Archivo,sans-serif;font-stretch:125%;color:var(--magenta);text-decoration:none}
+nav{display:flex;gap:1.25rem;font:500 1rem Archivo,sans-serif}
+main{padding-top:3.5rem;padding-bottom:4rem}
+a{color:var(--blue);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{color:var(--magenta)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:750;font-stretch:112%;letter-spacing:-.015em;margin:0 0 .75rem}
+h2{font-size:1.5rem;font-weight:700;margin:2.75rem 0 .75rem}
+h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .5rem}
+p,ul,ol{margin:0 0 1.15rem}
+li p{margin:0}
+.date{color:var(--soft);font:400 1rem Archivo,sans-serif}
+article>.date{margin-bottom:2.25rem}
+.intro{font-size:1.25rem;color:var(--soft);margin-bottom:3rem}
+.entry{margin-bottom:3.5rem}
+.entry h2{font-size:clamp(1.75rem,5vw,2.5rem);font-stretch:112%;letter-spacing:-.01em;margin:0 0 .75rem}
+.entry h2 a{color:var(--ink);text-decoration:none}
+.entry h2 a:hover{color:var(--magenta);text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:0 0 1.75rem;font:400 .9rem/1.4 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:.5rem 1.25rem .5rem 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;vertical-align:bottom;min-width:6rem}
+td{white-space:nowrap}
+pre{overflow-x:auto;background:var(--water);padding:1rem}
+code{font-size:.9em}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+.legs{margin:2rem 0;padding:1.75rem 1.5rem 1.5rem;background:var(--water);font-family:Archivo,sans-serif}
+.legs .row+.row{margin-top:1.5rem}
+.legs p{margin:0 0 .25rem;font-size:1rem}
+.legs ul{display:flex;list-style:none;margin:0;padding:0}
+.legs li{position:relative;flex:1;text-align:center}
+.legs svg{display:block;width:100%;height:3.25rem;overflow:visible}
+.legs path{fill:none;stroke:var(--magenta);stroke-width:2.5}
+.legs b{display:block;margin-top:-1.6rem;font-size:1.35rem;font-weight:750;line-height:1.6rem}
+.legs figcaption{margin-top:1.5rem;color:var(--soft);font-size:.95rem;line-height:1.45}
+footer{padding-top:1.5rem;padding-bottom:3rem;color:var(--soft);font:400 1rem Archivo,sans-serif}
