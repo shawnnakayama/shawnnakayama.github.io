@@ -1,6 +1,6 @@
-title: Kakeru
+title: Shawn Nakayama
 author: Shawn Nakayama
-description: Questions I got curious about, and what the data said.
+description: ""
 permalink: /:title/
 plugins:
   - jekyll-feed
